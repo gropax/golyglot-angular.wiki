@@ -28,3 +28,4 @@ NumberWord   (?)
 Interjection   (?)
 Onomatopoeia   (?)
 ```
+This list of categories can be refine to a finer level if necessary.
