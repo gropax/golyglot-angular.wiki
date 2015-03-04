@@ -23,7 +23,9 @@ For a english verb:
 ##### Noun
 For an english noun:
 - I want to know the light verb that may be used with it.
-- I want to know specific collocations
+- I want to know specific collocations:
+    - Action verbs associated with it as object (to commit **a murder**)
+    - Action verbs associated with it as subject (the **dog** barks and the **lion** roars)
 
 
 ## Data
