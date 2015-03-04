@@ -16,7 +16,8 @@ For words, I want to know all the collocation in which the word occur, since kno
 For a english verb:
 - I want to know all the verbal phrases that are built around it.
 - I want to know specific collocations in which it appears, if they exist.
-- I want to know synonym expressions (to consider, to take [sth] into consideration, ~to look at, ~to examine) 
+- I want to know variants using «stretched verbs» (to consider => to take [sth] into consideration)
+- I want to know synonym expressions (to consider => to look at, to examine) 
 
 ##### Noun
 For an english noun:
