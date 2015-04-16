@@ -307,7 +307,11 @@ angular.module('app', ['ui.bootstrap', 'ui.router', 'ngMessages'])
   });
 ```
 
-### Intercept `Unauthorized` and `Forbidden` http errors
+### Intercept http requests & responses
+Intercept http requests to automatically add user token to requests, and response to automatically handle `unauthorized` and `forbidden` errors.
+
+For adding token, implement it myself (see example 2) or use package `auth0/angular-jwt`.
+
 Example 1:
 ```
 .config(function ($httpProvider) {
