@@ -136,7 +136,8 @@
 
 ### Access control
 #### Restrict element visibility
-```<div ng-if="currentUser">Welcome, {{ currentUser.name }}</div>
+```
+<div ng-if="currentUser">Welcome, {{ currentUser.name }}</div>
 
 <div ng-if="isAuthorized(userRoles.admin)">You're admin.</div>
 
