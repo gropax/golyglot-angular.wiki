@@ -6,6 +6,7 @@
 ## Client side
 
 ### Create `login` component
+
 #### Create `login` form
 ```
 <form name="loginForm" ng-controller="LoginController"
@@ -24,8 +25,9 @@
 </form>
 ```
 
-#### Create `loginCtrl`
-```.controller('LoginController', function ($scope, $rootScope, AUTH_EVENTS, AuthService) {
+#### Create `loginCtrl`.
+```
+.controller('LoginController', function ($scope, $rootScope, AUTH_EVENTS, AuthService) {
   $scope.credentials = {
     username: '',
     password: ''
