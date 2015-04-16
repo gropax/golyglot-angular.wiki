@@ -24,6 +24,34 @@
 
 </form>
 ```
+Example 2:
+```html
+<alert class="alert" ng-repeat="error in errors" type="danger">{{error.error}}</alert>
+<form name="loginForm" class="form-signin" novalidate>
+  <div class="control-group">
+    <input type="email" class="form-control" placeholder="email" name="email" ng-model="user.email" required>
+    <div ng-show="loginForm.email.$dirty" ng-messages="loginForm.email.$error">
+      <div ng-message="required">
+        You forgot the email address.
+      </div>
+      <div ng-message="email">
+        That is not a well formed email address.
+      </div>
+    </div>
+  </div>
+  <div class="control-group">
+    <input type="password" class="form-control" placeholder="password" name="password" ng-model="user.password" required>
+    <div ng-show="loginForm.password.$dirty" ng-messages="loginForm.password.$error">
+      <div ng-message="required">
+        You forgot the password.
+      </div>
+    </div>
+  </div>
+
+  <input type="submit" class="btn btn-lg btn-primary btn-block" ng-click="login()" value="Login" />
+  Please keep in mind that this demo is <strong>NOT</strong> using SSL so don't use your habitual password
+</form>
+```
 
 #### Create `loginCtrl`.
 ```
@@ -42,11 +70,78 @@
   };
 })
 ```
+Example 2:
+```javascript
+angular.module('app')
+  .controller('LoginController', function($scope, $state, Auth) {
+    $scope.errors = [];
+
+    $scope.login = function() {
+      if ($scope.loginForm.$valid) {
+        $scope.errors = [];
+        Auth.login($scope.user).success(function(result) {
+          $state.go('user.messages');
+        }).error(function(err) {
+          $scope.errors.push(err);
+        });
+      }
+    };
+  });
+```
+
+### Create `signUp` component
+#### Create `signUp` form
+```html
+<form name="registerForm" class="form-signin" novalidate>
+  <div class="control-group">
+    <input type="email" class="form-control" placeholder="email" name="email" ng-model="user.email" required>
+    <div ng-show="registerForm.email.$dirty" ng-messages="registerForm.email.$error">
+      <div ng-message="required">
+        You forgot the email address.
+      </div>
+      <div ng-message="email">
+        That is not a well formed email address.
+      </div>
+    </div>
+  </div>
+  <div class="control-group">
+    <input type="password" class="form-control" placeholder="password" name="password" ng-model="user.password" required>
+    <div ng-show="registerForm.password.$dirty" ng-messages="registerForm.password.$error">
+      <div ng-message="required">
+        You forgot the password.
+      </div>
+    </div>
+  </div>
+  <div class="control-group">
+    <input type="password" class="form-control" placeholder="confirm password" name="confirmpassword" ng-model="user.confirmPassword" required>
+    <div ng-show="registerForm.confirmpassword.$dirty" ng-messages="registerForm.confirmpassword.$error">
+      <div ng-message="required">
+        You forgot the password confirmation.
+      </div>
+    </div>
+  </div>
+
+  <input type="submit" class="btn btn-lg btn-primary btn-block" ng-click="register()" value="Create Account" />
+  Please keep in mind that this demo is <strong>NOT</strong> using SSL so don't use your habitual password
+</form>
+```
+
+#### Create `signUpCtrl`
+```javascript
+angular.module('app')
+  .controller('RegisterController', function($scope, $state, Auth) {
+    $scope.register = function() {
+      Auth.register($scope.user).then(function() {
+        $state.go('anon.home');
+      });
+    };
+  });
+```
 
 ### Define constants
 #### `USER_ROLES`
 Example 1:
-```
+```javascript
 .constant('USER_ROLES', {
   all: '*',
   admin: 'admin',
@@ -55,7 +150,7 @@ Example 1:
 })
 ```
 Example 2:
-```
+```javascript
 angular.module('app')
   .constant('AccessLevels', {
     anon: 0,
@@ -64,7 +159,7 @@ angular.module('app')
 ```
 
 #### `AUTH_EVENTS`
-```
+```javascript
 .constant('AUTH_EVENTS', {
   loginSuccess: 'auth-login-success',
   loginFailed: 'auth-login-failed',
@@ -77,7 +172,7 @@ angular.module('app')
 
 ### Create the `AuthService`
 Example 1:
-```
+```javascript
 .factory('AuthService', function ($http, Session) {
   var authService = {};
  
@@ -107,7 +202,7 @@ Example 1:
 })
 ```
 Example 2:
-```
+```javascript
 angular.module('app')
   .factory('Auth', function($http, LocalService, AccessLevels) {
     function checkTokenStatus(token) {
@@ -159,7 +254,7 @@ angular.module('app')
 Create one or simply use `auth0/angular-storage`.
 
 Expample 1:
-```
+```javascript
 angular.module('app')
   .factory('LocalService', function() {
     return {
@@ -178,7 +273,7 @@ angular.module('app')
 
 ### Wrap `User` data in service
 #### Option 1: Use a `Session` service
-```
+```javascript
 .service('Session', function () {
   this.create = function (sessionId, userId, userRole) {
     this.id = sessionId;
@@ -193,7 +288,7 @@ angular.module('app')
 })
 ```
 #### Option 2: read `User` data from token
-```
+```javascript
 angular.module('app')
   .factory('CurrentUser', function(LocalService) {
     return {
@@ -209,12 +304,13 @@ angular.module('app')
 ```
 
 ### Store global data in `AppCtrl`
-```
+```html
 // layout/application.html.erb
 <body ng-controller="ApplicationController">
   ...
 </body>
-
+```
+```javascript
 // core/app.controller.js
 .controller('ApplicationController', function ($scope,
                                                USER_ROLES,
@@ -231,7 +327,7 @@ angular.module('app')
 
 ### Access control
 #### Restrict element visibility
-```
+```html
 <div ng-if="currentUser">Welcome, {{ currentUser.name }}</div>
 
 <div ng-if="isAuthorized(userRoles.admin)">You're admin.</div>
@@ -248,7 +344,7 @@ angular.module('app')
 ##### Specify page `authorizedRoles`
 
 Example 1:
-```
+```javascript
 .config(function ($stateProvider, USER_ROLES) {
   $stateProvider.state('dashboard', {
     url: '/dashboard',
@@ -260,7 +356,7 @@ Example 1:
 })
 ```
 Example 2:
-```
+```javascript
 angular.module('app')
   .config(function($stateProvider, $urlRouterProvider, AccessLevels) {
 
@@ -276,7 +372,7 @@ angular.module('app')
 
 ##### Watch page changes
 Watch page change by listening `$onStateChanged` event. If user roles doesn't match page's access level, redirect to default page (home).
-```
+```javascript
 .run(function ($rootScope, AUTH_EVENTS, AuthService) {
   $rootScope.$on('$stateChangeStart', function (event, next) {
     var authorizedRoles = next.data.authorizedRoles;
@@ -294,7 +390,7 @@ Watch page change by listening `$onStateChanged` event. If user roles doesn't ma
 })
 ```
 Example 2:
-```
+```javascript
 angular.module('app', ['ui.bootstrap', 'ui.router', 'ngMessages'])
   .run(function($rootScope, $state, Auth) {
     $rootScope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
@@ -313,7 +409,7 @@ Intercept http requests to automatically add user token to requests, and respons
 For adding token, implement it myself (see example 2) or use package `auth0/angular-jwt`.
 
 Example 1:
-```
+```javascript
 .config(function ($httpProvider) {
   $httpProvider.interceptors.push([
     '$injector',
@@ -339,7 +435,7 @@ Example 1:
 })
 ```
 Example 2:
-```
+```javascript
   .factory('AuthInterceptor', function($q, $injector) {
     var LocalService = $injector.get('LocalService');
 
@@ -369,7 +465,7 @@ Example 2:
 ```
 
 ### Create a `loginDialog` directive
-```
+```javascript
 .directive('loginDialog', function (AUTH_EVENTS) {
   return {
     restrict: 'A',
