@@ -134,9 +134,53 @@
 })
 ```
 
+### Access control
+#### Restrict element visibility
+```<div ng-if="currentUser">Welcome, {{ currentUser.name }}</div>
+
+<div ng-if="isAuthorized(userRoles.admin)">You're admin.</div>
+
+<div ng-switch on="currentUser.role">
+  <div ng-switch-when="userRoles.admin">You're admin.</div>
+  <div ng-switch-when="userRoles.editor">You're editor.</div>
+  <div ng-switch-default>You're something else.</div>
+</div>
+```
+
+#### Restrict page access
+
+##### Specify page `authorizedRoles`
+```
+.config(function ($stateProvider, USER_ROLES) {
+  $stateProvider.state('dashboard', {
+    url: '/dashboard',
+    templateUrl: 'dashboard/index.html',
+    data: {
+      authorizedRoles: [USER_ROLES.admin, USER_ROLES.editor]
+    }
+  });
+})
+```
+
+##### Watch page changes
+```
+.run(function ($rootScope, AUTH_EVENTS, AuthService) {
+  $rootScope.$on('$stateChangeStart', function (event, next) {
+    var authorizedRoles = next.data.authorizedRoles;
+    if (!AuthService.isAuthorized(authorizedRoles)) {
+      event.preventDefault();
+      if (AuthService.isAuthenticated()) {
+        // user is not allowed
+        $rootScope.$broadcast(AUTH_EVENTS.notAuthorized);
+      } else {
+        // user is not logged in
+        $rootScope.$broadcast(AUTH_EVENTS.notAuthenticated);
+      }
+    }
+  });
+})
+```
+
 ### Add routes for user pages
-
-### Specify access levels for each route
-
 ### Listen to `$onStateChanged` and verify access level
 Watch page change by listening `$onStateChanged` event. If user roles doesn't match page's access level, redirect to default page (home).
