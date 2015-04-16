@@ -1,7 +1,174 @@
-# Implememtation procedure
+# Implementation procedure
 
 ## Server side
 
+### Add JWT ruby library
+```ruby
+# Gemfile
+gem 'jwt'
+```
+
+### Create Auth helper module
+```ruby
+require 'jwt'
+
+module AuthToken
+  def AuthToken.issue_token(payload)
+    # Set expiration to 24 hours.
+    JWT.encode(payload, Rails.application.secrets.secret_key_base, claims: { exp: 86400 })
+  end
+
+  def AuthToken.valid?(token)
+    begin
+      JWT.decode(token, Rails.application.secrets.secret_key_base)
+    rescue
+      false
+    end
+  end
+end
+```
+
+### Generate & manage secret keys
+How to do it ? Seems to be stored in `config/secrets.yml`.
+
+### Add `User` model and serializer
+```ruby
+class User < ActiveRecord::Base
+  before_save { self.email = email.downcase }
+  VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i
+  validates :email, presence: true, format: { with: VALID_EMAIL_REGEX }, uniqueness: { case_sensitive: false }
+
+  has_many :messages
+
+  has_secure_password
+
+  def as_json(options={})
+    options[:except] ||= [:password_digest, :created_at, :updated_at]
+    super(options)
+  end
+end
+```
+
+### Create auth-related routes
+```ruby
+Rails.application.routes.draw do
+  namespace :api do
+    resources :messages, only: [:index, :create, :destroy]
+  end
+
+  match '/auth/register',     to: 'auth#register',     via: 'post'
+  match '/auth/authenticate', to: 'auth#authenticate', via: 'post'
+  match '/auth/token_status', to: 'auth#token_status', via: 'get'
+end
+```
+
+### Create `AuthController`
+Responsible for handling "auth" routes.
+```ruby
+class AuthController < ApplicationController
+  require 'auth_token'
+
+  def register
+    user = User.new(user_params)
+    if user.save
+      token = AuthToken.issue_token({ user_id: user.id })
+      render json: { user: user,
+                     token: token }
+    else
+      render json: { errors: user.errors }
+    end
+  end
+
+  def authenticate
+    user = User.find_by(email: params[:email].downcase)
+    if user && user.authenticate(params[:password])
+      token = AuthToken.issue_token({ user_id: user.id })
+      render json: { user: user,
+                     token: token }
+    else
+      render json: { error: "Invalid email/password combination" }, status: :unauthorized
+    end
+  end
+
+  def token_status
+    token = params[:token]
+    if AuthToken.valid? token
+      head 200
+    else
+      head 401
+    end
+  end
+
+  private
+
+    def user_params
+      params.permit(:email, :password, :password_confirmation)
+    end
+end
+```
+
+### Create `Api::BaseController`
+All API controllers, should inherit from this controller. It responsible of authorization verification before other actions.
+```ruby 
+module Api
+  class BaseController < ApplicationController
+    require 'auth_token'
+
+    before_action :authenticate
+
+    private
+
+      def authenticate
+        begin
+          token = request.headers['Authorization'].split(' ').last
+          payload, header = AuthToken.valid?(token)
+          @current_user = User.find_by(id: payload['user_id'])
+        rescue
+          render json: { error: 'Authorization header not valid'}, status: :unauthorized
+        end
+      end
+  end
+end
+```
+
+### Add authentication `before_action` filter in controllers
+Example:
+```ruby
+module Api
+  class MessagesController < Api::BaseController
+    before_action :correct_user, only: :destroy
+
+    def index
+      messages = @current_user.messages
+      render json: messages, root: false
+    end
+
+    def create
+      message = @current_user.messages.build(message_params)
+      if message.save
+        render json: message, root: false
+      else
+        render json: { error: 'Internal Server Error'}, status: :internal_server_error
+      end
+    end
+
+    def destroy
+      @message.destroy
+      render json: {}, status: :no_content
+    end
+
+    private
+      def message_params
+        params.permit(:body)
+      end
+
+      def correct_user
+        @message = @current_user.messages.find_by(id: params[:id])
+        render json: { error: 'Message not found' }, status: :not_found if @message.nil?
+      end
+  end
+end
+```
 
 ## Client side
 
