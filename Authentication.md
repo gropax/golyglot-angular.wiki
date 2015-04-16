@@ -8,7 +8,7 @@
 ### Create `login` component
 
 #### Create `login` form
-```
+```html
 <form name="loginForm" ng-controller="LoginController"
       ng-submit="login(credentials)" novalidate>
 
@@ -54,7 +54,7 @@ Example 2:
 ```
 
 #### Create `loginCtrl`.
-```
+```javascript
 .controller('LoginController', function ($scope, $rootScope, AUTH_EVENTS, AuthService) {
   $scope.credentials = {
     username: '',
