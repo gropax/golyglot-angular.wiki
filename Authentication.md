@@ -151,6 +151,8 @@
 #### Restrict page access
 
 ##### Specify page `authorizedRoles`
+
+Example 1:
 ```
 .config(function ($stateProvider, USER_ROLES) {
   $stateProvider.state('dashboard', {
@@ -161,6 +163,20 @@
     }
   });
 })
+```
+Example 2:
+```
+angular.module('app')
+  .config(function($stateProvider, $urlRouterProvider, AccessLevels) {
+
+    $stateProvider
+      .state('anon', {
+        abstract: true,
+        template: '<ui-view/>',
+        data: {
+          access: AccessLevels.anon
+        }
+      })
 ```
 
 ##### Watch page changes
@@ -181,6 +197,19 @@ Watch page change by listening `$onStateChanged` event. If user roles doesn't ma
     }
   });
 })
+```
+Example 2:
+```
+angular.module('app', ['ui.bootstrap', 'ui.router', 'ngMessages'])
+  .run(function($rootScope, $state, Auth) {
+    $rootScope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
+      if (!Auth.authorize(toState.data.access)) {
+        event.preventDefault();
+
+        $state.go('anon.login');
+      }
+    });
+  });
 ```
 
 ### Intercept `Unauthorized` and `Forbidden` http errors
