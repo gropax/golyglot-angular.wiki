@@ -155,7 +155,29 @@ angular.module('app')
   })
 ```
 
-### Create the `Session` service
+### Add a service to access Local Storage
+Create one or simply use `auth0/angular-storage`.
+
+Expample 1:
+```
+angular.module('app')
+  .factory('LocalService', function() {
+    return {
+      get: function(key) {
+        return localStorage.getItem(key);
+      },
+      set: function(key, val) {
+        return localStorage.setItem(key, val);
+      },
+      unset: function(key) {
+        return localStorage.removeItem(key);
+      }
+    };
+  });
+```
+
+### Wrap `User` data in service
+#### Option 1: Use a `Session` service
 ```
 .service('Session', function () {
   this.create = function (sessionId, userId, userRole) {
@@ -169,6 +191,21 @@ angular.module('app')
     this.userRole = null;
   };
 })
+```
+#### Option 2: read `User` data from token
+```
+angular.module('app')
+  .factory('CurrentUser', function(LocalService) {
+    return {
+      user: function() {
+        if (LocalService.get('auth_token')) {
+          return angular.fromJson(LocalService.get('auth_token')).user;
+        } else {
+          return {};
+        }
+      }
+    };
+  });
 ```
 
 ### Store global data in `AppCtrl`
