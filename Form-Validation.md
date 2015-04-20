@@ -21,5 +21,17 @@ Add `ng-model` tags to `input` controls.
 <input ... ng-minlength="3" ng-maxlength="8">
 ```
 
-
+#### Submit only when form is valid
+```html
+<!-- In Template -->
+<form ... ng-submit="submitForm(userForm.$valid)">
+```
+```javascript
+// In Controller
+$scope.submitForm = function(isValid) {
+    if (isValid) {
+        alert('our form is amazing');
+    }
+};
+```
 
