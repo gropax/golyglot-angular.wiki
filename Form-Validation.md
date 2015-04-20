@@ -35,3 +35,7 @@ $scope.submitForm = function(isValid) {
 };
 ```
 
+#### Disabling submit when form invalid
+```html
+<button ... ng-disabled="userForm.$invalid">Submit</button>
+```
