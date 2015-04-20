@@ -39,3 +39,13 @@ $scope.submitForm = function(isValid) {
 ```html
 <button ... ng-disabled="userForm.$invalid">Submit</button>
 ```
+
+#### Show error messages
+In that example, show message if field is invalid and has been touched by user.
+```html
+<div class="form-group">
+    <label>Name</label>
+    <input type="text" name="name" class="form-control" ng-model="name" required>
+    <p ng-show="userForm.name.$invalid && !userForm.name.$pristine" class="help-block">You name is required.</p>
+</div>
+```
