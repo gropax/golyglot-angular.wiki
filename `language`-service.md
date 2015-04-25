@@ -27,6 +27,8 @@ langProvider.language('cmn', 'Mandarin')
         template: 'lang/cmn/components/lemma/template.html',
         controller: 'CmnLemmaCtrl',
     })
+    // Use naming conventions to simplify declaration:
+    .component('settings-panel')
     .settings('cmnSettings')
     .register();
 ```
