@@ -19,6 +19,10 @@ language.settings; //=> cmnSettings
 ### Registering a new Language
 ```javascript
 langProvider.language('cmn', 'Mandarin')
+    .defaultRepresentation({
+        script: 'Hans',
+        orthographyName: 'simplified'
+    })
     .component('lemma', {
         template: 'lang/cmn/components/lemma/template.html',
         controller: 'CmnLemmaCtrl',
