@@ -7,9 +7,11 @@
 lang.all() //=> [<Language: code: 'cmn'>, ... ]
 
 var code = $scope.language;
-lang(code).components;
-lang(code).component('lemma').templateUrl; //=> 'lang/cmn/templates/lemma.html'
-lang(code).name; //=> 'Mandarin'
-lang(code).defaultRepresentation; //=> {script: 'Hans', orthographyName: 'simplified'}
-lang(code).settings; //=> cmnSettings
+var language = lang(code); //=> <Language: code: 'cmn'>
+
+language.components;
+language.component('lemma').templateUrl; //=> 'lang/cmn/templates/lemma.html'
+language.name; //=> 'Mandarin'
+language.defaultRepresentation; //=> {script: 'Hans', orthographyName: 'simplified'}
+language.settings; //=> cmnSettings
 ```
