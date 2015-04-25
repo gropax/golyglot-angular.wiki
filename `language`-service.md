@@ -15,3 +15,14 @@ language.name; //=> 'Mandarin'
 language.defaultRepresentation; //=> {script: 'Hans', orthographyName: 'simplified'}
 language.settings; //=> cmnSettings
 ```
+
+### Registering a new Language
+```javascript
+langProvider.language('cmn', 'Mandarin')
+    .component('lemma', {
+        template: 'lang/cmn/components/lemma/template.html',
+        controller: 'CmnLemmaCtrl',
+    })
+    .settings('cmnSettings')
+    .register();
+```
