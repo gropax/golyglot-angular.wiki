@@ -29,3 +29,6 @@ To simplify the data input, provide suggestions from external services to be acc
 
 ### Simplified input & nice display
 For example, write pinyin with numbers and display it with accent, using a conversion algorythm.
+
+### "Quick Add" component
+Quickly enter many entries/sentences using a simplified creation form, containing a single field. It may detect automatically the script/orthography from the user input.
