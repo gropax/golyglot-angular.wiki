@@ -9,3 +9,7 @@ Sentences are resources on their own. They (may) feature:
 ### Meaning relations
 Meaning correspond to lexical entry's sense axis. They (may) feature:
 - relations to each other (synonymy, antonymy, hyponymy, meronymy)
+
+### Suggestions
+To simplify the data input, provide suggestions from external services to be accepted or not by the user. That could be done by the use of scrapers.
+
