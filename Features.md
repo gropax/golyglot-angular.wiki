@@ -1,9 +1,9 @@
 ## Features by Resource type
 ### User
-1 Create a user
-1 List user lexicons
-1 Show user lexicon
-1 Edit user settings
+1. Create a user
+1. List user lexicons
+1. Show user lexicon
+1. Edit user settings
 
 ### Sentences
 Sentences are resources on their own. They (may) feature:
