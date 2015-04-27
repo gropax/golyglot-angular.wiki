@@ -10,9 +10,6 @@ Sentences are resources on their own. They (may) feature:
 Meaning correspond to lexical entry's sense axis. They (may) feature:
 - relations to each other (synonymy, antonymy, hyponymy, meronymy)
 
-### Suggestions
-To simplify the data input, provide suggestions from external services to be accepted or not by the user. That could be done by the use of scrapers.
-
 ### Resource ranking
 - by quality
 - by frequency in the language
@@ -22,3 +19,13 @@ Flash cards application, and learning optimization algorythm.
 
 ### Etymology
 Relate different lexical entries from different languages, that all share a same etymological origin.
+
+## Simplify the input from the user
+### Use conversion algorythm
+Use algorythm to produce data from the user input. If it is a reliable conversion (stripping Arabic vowels) do it automatically, otherwise provide the result as a suggestion (Khmer script to IPA).
+
+### Suggestions
+To simplify the data input, provide suggestions from external services to be accepted or not by the user. That could be done by the use of scrapers.
+
+### Simplified input & nice display
+For example, write pinyin with numbers and display it with accent, using a conversion algorythm.
