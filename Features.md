@@ -4,11 +4,21 @@
 - [x] Sign in
 - [x] List user lexicons
   - [ ] Display lexicon info in list
+  - [ ] Search lexicons by name
 - [x] Show user lexicon
 - [ ] User settings
   - [ ] Change user information
   - [ ] Set user preferences
 
+### Lexicon
+- [x] Create a lexicon
+- [ ] Lexicon settings
+  - [x] Rename a lexicon
+  - [x] Delete a lexicon
+  - [ ] Select lexicon default language
+- [x] List lexicon lexical entries
+  - [x] Select language
+  - [x] Add new lexical entry
 
 ### Sentences
 Sentences are resources on their own. They (may) feature:
