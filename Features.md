@@ -3,6 +3,7 @@
 - [x] Create a user / sign up
 - [x] Sign in
 - [x] List user lexicons
+  - [ ] Display lexicon info in list
 - [x] Show user lexicon
 - [ ] User settings
   - [ ] Change user information
