@@ -1,6 +1,6 @@
 ## Features by Resource type
 ### User
-1. Create a user
+1. [ ] Create a user
 1. List user lexicons
 1. Show user lexicon
 1. Edit user settings
