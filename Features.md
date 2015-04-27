@@ -19,6 +19,8 @@
 - [x] List lexicon lexical entries
   - [x] Select language
   - [x] Add new lexical entry
+  - [x] Search lexical entries
+  - [x] Display lexical entries data in list
 
 ### Sentences
 Sentences are resources on their own. They (may) feature:
