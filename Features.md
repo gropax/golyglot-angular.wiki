@@ -16,11 +16,22 @@
   - [x] Rename a lexicon
   - [x] Delete a lexicon
   - [ ] Select lexicon default language
+- [x] Add new lexical entry
 - [x] List lexicon lexical entries
   - [x] Select language
-  - [x] Add new lexical entry
-  - [x] Search lexical entries
+  - [ ] Search lexical entries
   - [x] Display lexical entries data in list
+
+### Lexical entry
+- [ ] Show lexical entry
+  - [ ] Show/Edit lemma
+- [ ] Delete lexical entry
+- [ ] Add sense
+- [ ] List senses
+  - [ ] CRUD equivalents
+  - [ ] CRUD definition
+  - [ ] CRUD examples
+    - [ ] CRUD translations
 
 ### Sentences
 Sentences are resources on their own. They (may) feature:
