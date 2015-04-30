@@ -13,7 +13,10 @@ $scope.$on('new:form:modal:button:clicked', function(params) {
 
     // The form should be empty when the modal is opened.
     // Send an event to the `newFormForm` to clear the fields.
-    $scope.$broadcast('new:form:modal:before:open');
+    $scope.$broadcast('new:form:form:clear');
+
+    // Open the modale
+    $('#newFormModal').modal('show');
 })
 ```
 
