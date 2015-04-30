@@ -61,3 +61,12 @@ function formIsValid() {
     // @todo Check is form is valid
 }
 ```
+
+#### `langRepresentableInput`
+No isolate scope, but expect `langCode` and `model` from parent scope.
+```html
+<!-- Use -->
+<div gg-lang-representable-input></div>
+```
+```javascript
+```
