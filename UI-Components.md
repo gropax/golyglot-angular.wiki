@@ -34,3 +34,15 @@ $scope.$on('new:form:modal:button:clicked', function(params) {
     $('#newFormModal').modal('show');
 })
 ```
+
+#### `newFormForm`
+```html
+<!-- Use: -->
+<div gg-new-form-form lang-code="langCode" on-success="callback()"></div>
+```
+```javascript
+// Controller
+$scope.$on('new:form:modal:before:open', function() {
+    // @todo Clear fields
+})
+```
