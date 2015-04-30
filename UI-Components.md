@@ -14,10 +14,10 @@ $scope.openModal = function() {
 };
 ```
 
-#### `newFormModal`
+#### `newRepresentableModal`
 ```html
 <!-- Use: -->
-<div gg-new-form-modal></div>
+<div gg-new-representable-modal></div>
 ```
 ```javascript
 // Controller
