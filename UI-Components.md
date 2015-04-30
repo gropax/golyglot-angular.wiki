@@ -42,7 +42,24 @@ $scope.$on('new:form:modal:button:clicked', function(params) {
 ```
 ```javascript
 // Controller
+
+// Empty fields before modal open
 $scope.$on('new:form:modal:before:open', function() {
     // @todo Clear fields
-})
+});
+
+// Check form validity each time fields are edited
+$scope.$on('form:fields:modified', function() {
+    $scope.valid = formIsValid(); 
+});
+
+$scope.submit = function() {
+    if ($scope.valid) {
+        // @todo POST form
+    }
+};
+
+function formIsValid() {
+    // @todo Check is form is valid
+}
 ```
