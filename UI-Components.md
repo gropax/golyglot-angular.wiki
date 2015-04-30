@@ -1,6 +1,5 @@
 ### UI Components
 #### `newFormModalButton`
-ng-click  =>  $rootScope.$broadcast `new:form:modal:button:clicked`, form
 ```html
 <!-- Use: -->
 <div gg-new-form-modal-button lang-code="langCode" form="lexicalEntry.lemma"></div>
