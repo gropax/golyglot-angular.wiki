@@ -1,15 +1,15 @@
 ### UI Components
-#### `newFormModalButton`
+#### `newRepresentableModalButton`
 ```html
 <!-- Use: -->
-<div gg-new-form-modal-button lang-code="langCode" form="lexicalEntry.lemma"></div>
+<div gg-new-representable-modal-button lang-code="langCode" model="lexicalEntry.lemma"></div>
 ```
 ```javascript
 // Controller
 $scope.openModal = function() {
-    $rootScope.$broadcast('new:form:modal:button:clicked', {
-        langCode: $scope.langCode,
-        form: $scope.form
+    $rootScope.$broadcast('new:representable:modal:button:clicked', {
+        //langCode: $scope.langCode, @fixme Should be included in Representable
+        model: $scope.model
     });
 };
 ```
@@ -21,30 +21,28 @@ $scope.openModal = function() {
 ```
 ```javascript
 // Controller
-$scope.$on('new:form:modal:button:clicked', function(params) {
-    // Get `langCode` and `form` from params and make them available in template.
-    $scope.langCode = params.langCode;
-    $scope.form = params.form;
+$scope.$on('new:representable:modal:button:clicked', function(params) {
+    $scope.model = params.form;
 
     // The form should be empty when the modal is opened.
     // Send an event to the `newFormForm` to clear the fields.
-    $scope.$broadcast('new:form:form:clear');
+    $scope.$broadcast('new:representable:form:clear');
 
     // Open the modale
-    $('#newFormModal').modal('show');
+    $('#newRepresentableModal').modal('show');
 })
 ```
 
-#### `newFormForm`
+#### `newRepresentableForm`
 ```html
-<!-- Use: -->
-<div gg-new-form-form lang-code="langCode" on-success="callback()"></div>
+<!-- Use (should it take `langCode` ?) -->
+<div gg-new-representable-form model="model" on-success="callback()"></div>
 ```
 ```javascript
 // Controller
 
 // Empty fields before modal open
-$scope.$on('new:form:modal:before:open', function() {
+$scope.$on('new:representable:modal:before:open', function() {
     // @todo Clear fields
 });
 
